@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  # NGINX reverse proxy serves our application at http://localhost:8080
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx-app/Dockerfile
+    ports:
+      - "8080:80"
+  # Image server serves our images at http://127.0.0.1:8081 (using 127.0.0.1 so the browser treats it as separate from the application)
+  image:
+    build:
+      context: ./nginx-image
+      dockerfile: Dockerfile
+    ports:
+      - "8081:80"
